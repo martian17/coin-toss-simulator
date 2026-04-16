@@ -1,18 +1,80 @@
-import { FilledButton, ElevatedCard } from "@material";
+import { FilledButton, ElevatedCard, BottomAppBar, TextButton, AppBar, Vertical, Horizontal } from "@material";
 export { MaterialWindowAdapter } from "@material";
 
 export component MainWindow inherits Window {
-    property <int> count: 0;
+    preferred-width: 500px;
+    preferred-height: 500px;
+    in property<[float]> values: [0.0];
+    callback coin_toss_x(int);
 
-    ElevatedCard {
-        width: 90%;
-        height: 90%;
-        FilledButton {
-            text: "Count: " + count;
-            icon: @image-url("slint-logo.svg");
-            clicked => {
-                count += 1;
+    Vertical {
+        AppBar {
+            title: "Coin Toss Simulator";
+            // width: parent.width;
+            // height: parent.height;
+            // y: 0;
+            leading-button: {
+                icon: @image-url("../icons/filled/menu.svg"),
+                tooltip: "Menu",
+                enabled: true
+            };
+        }
+        ElevatedCard {
+            Vertical {
+                padding: 10px;
+                Rectangle {
+                    property<int> n: root.values.length;
+                    property<float> gap_ratio: 0.1;
+                
+                    for data[index] in root.values: Rectangle {
+                        // x * n + r*x*(n-1) = width
+                        // x(n+r*(n-1)) = width
+                        // x = width / (n+r*(n-1))
+                        property<physical-length> bar_width: parent.width / (parent.n + parent.gap_ratio * (parent.n - 1));
+                        property<physical-length> bar_height: parent.height * (data);
+                
+                        width: bar_width;
+                        height: bar_height;
+                
+                        x: index * (bar_width * (1 + gap_ratio));
+                        y: parent.height - bar_height; // align bars to bottom
+                
+                        background: #315afd;
+                        border-radius: bar_width / 10;
+                    }
+                }
             }
+        }
+        Horizontal{
+            FilledButton {
+                text: "Roll + 1";
+                icon: @image-url("slint-logo.svg");
+                clicked => {
+                    root.coin_toss_x(1);
+                }
+            }
+            FilledButton {
+                text: "Roll + 10";
+                icon: @image-url("slint-logo.svg");
+                clicked => {
+                    root.coin_toss_x(10);
+                }
+            }
+            FilledButton {
+                text: "Roll + 100";
+                icon: @image-url("slint-logo.svg");
+                clicked => {
+                    root.coin_toss_x(100);
+                }
+            }
+            FilledButton {
+                text: "Roll + 1000";
+                icon: @image-url("slint-logo.svg");
+                clicked => {
+                    root.coin_toss_x(1000);
+                }
+            }
+
         }
     }
 }

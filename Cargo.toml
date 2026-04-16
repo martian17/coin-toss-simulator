@@ -1,19 +1,20 @@
 [package]
-name = "my_app"
+name = "coin_toss_simulator"
 version = "0.1.0"
 edition = "2024"
 
 [lib]
 crate-type = ["lib", "cdylib"]
 path = "src/lib.rs"
-name = "my_app_lib"
+name = "coin_toss_lib"
 
 [[bin]]
 path = "src/main.rs"
-name = "my_app"
+name = "coin_toss_simulator"
 
 [dependencies]
 slint = { version = "1.13", features = ["backend-android-activity-06"] }
+rand = { version = "0.10.1", features = ["thread_rng"] }
 
 [target.'cfg(target_arch = "wasm32")'.dependencies]
 wasm-bindgen = { version = "0.2" }
@@ -24,7 +25,7 @@ slint-build = { version = "1.13"  }
 
 [package.metadata.android]
 package = "dev.slint.material_template"
-apk_name = "my_app"
+apk_name = "coin_toss_simulator"
 
 [package.metadata.android.application]
 label = "My Application"
